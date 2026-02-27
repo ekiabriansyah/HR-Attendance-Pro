@@ -1,0 +1,39 @@
+<odoo>
+    <template id="pay_rewards_report_report_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <div class="row">
+                    <div class="col-6">
+                        
+                    </div>
+                </div>
+                <table class="table table-bordered" style="border-style: solid">
+                    <thead>
+                        <tr>
+                            <th style="width: 10px;" class='text-center'><span>No</span></th>
+                            <th class='text-center'><span>Employee</span></th>
+                            <th class='text-center'><span>Nominal</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="no" t-value="1"/>
+                        <t t-foreach="rewards" t-as="rec">
+                            <tr>
+                                <td class='text-center'><span t-esc="no"/></td>
+                                <td><span t-esc="rec.employee_id.name"/></td>
+                                <td><span t-esc="rec.nominal"/></td>
+                                <t t-set="no" t-value="no+1"/>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="pay_rewards_report">
+        <t t-call="web.html_container">
+            <t t-call="mirae_payroll.pay_rewards_report_report_document"/>
+        </t>
+    </template>
+</odoo>

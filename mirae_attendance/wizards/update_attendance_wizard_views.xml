@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="mirae_update_attendance_wizard_form" model="ir.ui.view">
+            <field name="name">mirae.update.attendance.wizard.form</field>
+            <field name="model">update.attendance.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="start_date"/>
+                        </group>
+                        <group attrs="{'invisible': [('user_id', 'not in', [%(base.user_root)d,%(base.user_admin)d])]}">
+                            <field name="end_date"/>
+                            <label for="end_date" string=""/>
+                            <div class="fst-italic text-muted">Only usable for Overtime and Penalty</div>
+                        </group>
+                        <field name="user_id" readonly="1" invisible="1"/>
+                    </group>
+                    <footer>
+                        <button string="Log Attendance" name="log_attendance" type="object" class="oe_highlight" data-hotkey="q"/>
+                        <button string="Sync Attendance" name="sync_attendance" type="object" class="oe_highlight" data-hotkey="w"/>
+                        <button string="Check Overtime" name="check_overtime" type="object" class="oe_highlight" attrs="{'invisible': [('user_id', 'not in', [%(base.user_root)d,%(base.user_admin)d])]}"/>
+                        <button string="Check Penalty" name="check_penalty" type="object" class="oe_highlight" attrs="{'invisible': [('user_id', 'not in', [%(base.user_root)d,%(base.user_admin)d])]}"/>
+                        <button string="Cancel" class="btn btn-secondary" special="cancel" data-hotkey="z"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="mirae_update_attendance_action" model="ir.actions.act_window">
+            <field name="name">Update Attendance</field>
+            <field name="res_model">update.attendance.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="groups_id" eval="[(4, ref('hr_attendance.group_hr_attendance_manager'))]"/>
+        </record>
+
+        <menuitem id="menu_action_mirae_update_attendance" parent="mirae_attendance.device_menu" action="mirae_update_attendance_action" sequence="80"/>
+    </data>
+</odoo>

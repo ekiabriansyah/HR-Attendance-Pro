@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wz_posted_payroll_form" model="ir.ui.view">
+        <field name="name">wz.posted.payroll.form</field>
+        <field name="model">wz.posted.payroll</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <!-- <label for="text" string="Are you sure you will do it?"/> -->
+                        <group>
+                            <field name="start"/>
+                        </group>
+                        <group>
+                            <field name="end"/>
+                            <field name="all_employee" invisible="1"/>
+                        </group>
+                        <field name="employee_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit':True}"/>
+                    </group>
+                    <footer>
+                        <button string="Yes" name="posted" type="object" class="oe_highlight"/>
+                        <button string="No" class="btn-default" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

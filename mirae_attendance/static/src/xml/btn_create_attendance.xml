@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+   <t t-name="button_attendance_kanban.KanbanView.Buttons" t-inherit="web.KanbanView.Buttons">
+       <xpath expr="//*[@class='btn btn-primary o-kanban-button-new']" position="replace">
+           <button type="button" class="btn btn-primary" style="margin-left: 0px;"  t-on-click="OnAttendancetKanbanClick">
+               New
+           </button>
+       </xpath>
+   </t>
+   <t t-name="button_attendance_list.ListView.Buttons" t-inherit="web.ListView.Buttons">
+       <xpath expr="//*[@class='btn btn-primary o_list_button_add']" position="replace">
+           <button type="button" class="btn btn-primary" style="margin-left: 0px;"  t-on-click="OnAttendancetListClick">
+               New
+           </button>
+       </xpath>
+   </t>
+</odoo>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mirae_payroll_report_action" model="ir.actions.report">
+        <field name="name">Report Payroll</field>
+        <field name="model">wz.report.payroll</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mirae_payroll.report_payroll_batch_report</field>
+        <field name="report_file">mirae_payroll.report_payroll_batch_report</field>
+        <field name="print_report_name">'Report Payroll'</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="mirae_action_rewards" model="ir.actions.report">
+        <field name="name">Report Rewards</field>
+        <field name="model">wz.report.rewards</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mirae_payroll.pay_rewards_report</field>
+        <field name="report_file">mirae_payroll.pay_rewards_report</field>
+        <field name="print_report_name">'Report Rewards'</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_mirae_payroll_xlsx_report" model="ir.actions.report">
+        <field name="name">Report Payroll XLSX</field>
+        <field name="model">wz.report.payroll</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">mirae_payroll.mirae_payroll_xlsx_report</field>
+        <field name="report_file">mirae_payroll.mirae_payroll_xlsx_report</field>
+        <field name="binding_model_id" ref="model_wz_report_payroll"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_mirae_rewards_xlsx_report" model="ir.actions.report">
+        <field name="name">Report Rewards XLSX</field>
+        <field name="model">wz.report.rewards</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">mirae_payroll.mirae_rewards_xlsx_report</field>
+        <field name="report_file">mirae_payroll.mirae_rewards_xlsx_report</field>
+        <field name="binding_model_id" ref="model_wz_report_rewards"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

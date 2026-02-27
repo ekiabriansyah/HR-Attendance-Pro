@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_device_list,access.device.list,model_device_list,group_user_user,1,1,1,1
+access_device_log,access.device.log,model_device_log,,1,1,1,1
+access_create_attendance_wizard,access_create_attendance_wizard,model_create_attendance_wizard,,1,1,1,1
+access_forget_refuse_attendance_wizard,access_forget_refuse_attendance_wizard,model_forget_refuse_attendance_wizard,,1,1,1,1
+access_mirae_cuti_public,access_mirae_cuti_public,model_mirae_cuti_public,,1,1,1,1
+access_update_attendance_wizard,access_update_attendance_wizard,model_update_attendance_wizard,hr_attendance.group_hr_attendance_manager,1,1,1,1

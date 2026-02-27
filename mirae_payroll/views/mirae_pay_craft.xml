@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mirae_craft_allowance_tree" model="ir.ui.view">
+        <field name="name">mirae.craft.allowance.tree</field>
+        <field name="model">mirae.craft.temporary</field>
+        <field name="arch" type="xml">
+            <tree js_class="button_in_tree_posted_craft">
+                <field name="employee_id"/>
+                <field name="nominal"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_craft_allowance" model="ir.actions.act_window">
+        <field name="name"> Rewards </field>
+        <field name="res_model">mirae.craft.temporary</field>
+        <field name="view_mode">tree</field>
+        <!-- <field name="context">{'group_by':'employee_id'}</field> -->
+        <field name="help" type="html">
+			<p>
+				Not List
+			</p>
+		</field>
+    </record>
+
+    <menuitem
+        id="view_payroll_craft_submenu"
+        name="Rewards"
+        parent="mirae_payroll.view_payroll_submenu"
+        sequence="6"
+        action="action_craft_allowance"/>
+</odoo>

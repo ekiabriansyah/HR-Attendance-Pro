@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="jatah_cuti_report">
+    <t t-call="web.html_container">
+        <t t-call='web.basic_layout'>
+            <div class="header">
+                <!-- <div class="row">
+                    <img t-if="o.employee_company_id.logo" t-att-src="image_data_uri(o.employee_company_id.logo)" style="max-height: 45px; max-widht: 20px;" alt="Logo"/>
+                </div> -->
+                <div class="row">
+                    <h2>Summary Of Yearly Leave </h2>
+                </div>
+            </div>
+            <div class="page">
+                <table class="table table-bordered mb32" style="table-layout:auto">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">Employee</th>
+                            <th>Remaining leave</th>
+                            <th>(+/-) leave</th>
+                            <th>Punishment</th>
+                            <th>Reward</th>
+                            <th colspan="2">Total</th>                            
+                        </tr>
+                        <tr>
+                            <th>Days</th>
+                            <th style="width:12%">Days </th>
+                            <th style="width:8%">Hours</th>
+                            <th style="width:8%">Hours</th>
+                            <th style="width:8%">Days</th>
+                            <th style="width:8%">Hours</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="leave" t-as="jt">
+                            <tr t-foreach="jt['data']" t-as="emp">
+                                <t t-if="emp['status_jatah'] == 's'">
+                                    <td><t t-esc="emp['emp']"/></td>
+                                    <td class="text-center"><t t-esc="emp['jatah_d']"/></td>
+                                    <td class="text-center"><t t-esc="emp['sisa_days']"/></td>
+                                    <td class="text-center"><t t-esc="emp['pengguna_hours']"/></td>
+                                    <td class="text-center"><t t-esc="round(emp['con_lembur_weekday'])"/></td>
+                                    <td class="text-center"><t t-esc="emp['text_sisa']"/></td>
+                                    <td class="text-center"><t t-esc="emp['tot_round']"/></td>
+                                </t>
+                                <t t-if="emp['status_jatah'] == 'l' and round(emp['text_sisa'],2) &gt; 0"><!-- and round(emp['text_sisa'],2) &gt; 0 or round(emp['tot_round'],2) &gt; 0-->
+                                    <td><t t-esc="emp['emp']"/></td>
+                                    <td class="text-center"><t t-esc="emp['jatah_d']"/></td>
+                                    <td class="text-center"><t t-esc="emp['sisa_days']"/></td>
+                                    <td class="text-center"><t t-esc="emp['pengguna_hours']"/></td>
+                                    <td class="text-center"><t t-esc="round(emp['con_lembur_weekday'])"/></td>
+                                    <td class="text-center"><t t-esc="emp['text_sisa']"/></td>
+                                    <td class="text-center"><t t-esc="emp['tot_round']"/></td>
+                                </t>
+                                <t t-if="emp['status_jatah'] == 'k' and round(emp['text_sisa'],2) &lt; 0"><!-- and round(emp['text_sisa'],2) &lt; 0 or round(emp['tot_round'],2) &lt; 0-->
+                                    <td><t t-esc="emp['emp']"/></td>
+                                    <td class="text-center"><t t-esc="emp['jatah_d']"/></td>
+                                    <td class="text-center"><t t-esc="emp['sisa_days']"/></td>
+                                    <td class="text-center"><t t-esc="emp['pengguna_hours']"/></td>
+                                    <td class="text-center"><t t-esc="round(emp['con_lembur_weekday'])"/></td>
+                                    <td class="text-center"><t t-esc="emp['text_sisa']"/></td>
+                                    <td class="text-center"><t t-esc="emp['tot_round']"/></td>
+                                </t>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </t>
+</template>
+
+</odoo>

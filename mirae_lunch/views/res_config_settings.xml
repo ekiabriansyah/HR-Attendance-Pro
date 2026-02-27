@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mirae.lunch</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="lunch.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='lunch_overdraft_setting_container']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='lunch_notification_setting_container']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='lunch_notification_setting_container']" position="after">
+                <div class="row mt16 o_settings_container" name="mirae_lunch_config_container">
+                    <div class="col-12 col-lg-6 o_setting_box" id="mirae_lunch_device">
+                        <span class="o_form_label">Device Settings</span>
+                        <div class="text-muted">
+                            Settings used by device for lunch integration.
+                        </div>
+                        <div class="mt16 content-group">
+                            <div class="row">
+                                <label for="lunch_attd_ip" string="IP Address" class="col-3 col-lg-3 o_light_label"/>
+                                <field name="lunch_attd_ip"/>
+                            </div>
+                            <div class="row">
+                                <label for="lunch_attd_port" string="Port" class="col-3 col-lg-3 o_light_label"/>
+                                <field name="lunch_attd_port"/>
+                            </div>
+                            <div class="row">
+                                <label for="lunch_attd_pass" string="Password" class="col-3 col-lg-3 o_light_label"/>
+                                <field name="lunch_attd_pass"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="mirae_lunch_conn">
+                        <span class="o_form_label">Connection Settings</span>
+                        <div class="text-muted">
+                            Check this option if the device does not support Web SDK or doesn't give any response during capture process.
+                        </div>
+                        <div class="mt16 content-group">
+                            <div class="row">
+                                <label for="lunch_no_live" string="Don't use live capture" class="col-5 col-lg-5 o_light_label"/>
+                                <field name="lunch_no_live" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="mirae_lunch_hour">
+                        <span class="o_form_label">Service Hours</span>
+                        <div class="text-muted">
+                            Set the time when the service is allowed to run.
+                        </div>
+                        <div class="mt16 content-group">
+                            <div class="row">
+                                <label for="svc_start" string="Start" class="col-3 col-lg-3 o_light_label"/>
+                                <field name="svc_start" widget="float_time" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="svc_end" string="End" class="col-3 col-lg-3 o_light_label"/>
+                                <field name="svc_end" widget="float_time" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h2>Default Messages</h2>
+                <div class="row mt16 o_settings_container" name="mirae_lunch_message_container">
+                    <div class="col-12 col-lg-12 o_setting_box">
+                        <div class="text-muted">
+                            Change the default messages set for specific occurrences in the portal.
+                        </div>
+                        <div class="mt16">
+                            <div>
+                                <label class="col-3 col-lg-3 o_light_label" for="msg_dev_err" string="Device Error"/>
+                                <field class="col-6 col-lg-6" widget="none" name="msg_dev_err"/>
+                            </div>
+                            <div>
+                                <label class="col-3 col-lg-3 o_light_label" for="msg_svc_stop" string="Service Stopped"/>
+                                <field class="col-6 col-lg-6" widget="none" name="msg_svc_stop"/>
+                            </div>
+                            <div>
+                                <label class="col-3 col-lg-3 o_light_label" for="msg_emp_not_found" string="Employee Not Found"/>
+                                <field class="col-6 col-lg-6" widget="none" name="msg_emp_not_found"/>
+                            </div>
+                            <div>
+                                <label class="col-3 col-lg-3 o_light_label" for="msg_no_ticket" string="No Ticket Available"/>
+                                <field class="col-6 col-lg-6" widget="none" name="msg_no_ticket"/>
+                            </div>
+                            <div>
+                                <label class="col-3 col-lg-3 o_light_label" for="msg_tix_used" string="Ticket Already Used"/>
+                                <field class="col-6 col-lg-6" widget="none" name="msg_tix_used"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h2>Video</h2>
+                <div class="row mt16 o_settings_container" name="mirae_lunch_video_container">
+                    <div class="col-12 col-lg-12 o_setting_box">
+                        <div class="content-group">
+                            <field name="custom_vid"/>
+                            <label for="custom_vid" string="Use Custom Video"/>
+                        </div>
+                        <div attrs="{'invisible': [('custom_vid', '=', False)]}">
+                            <div class="mt16 content-group">
+                                <label for="video_type" class="col-3 col-lg-3 o_light_label"/>
+                                <field name="video_type" class="o_light_label" widget="radio" attrs="{'required': [('custom_vid', '=', True)]}"/>
+                            </div>
+                            <div attrs="{'invisible': [('video_type', '!=', 'attachment')]}">
+                                <label for="video_file" string="Attachment" class="col-3 col-lg-3 o_light_label"/>
+                                <field name="video_file" attrs="{'required': [('custom_vid', '=', True), ('video_type', '=', 'attachment')]}"/>
+                                <button name="%(base.action_attachment)d" type="action" class="oe_stat_button" icon="fa-upload" title="Upload"/>
+                                <div class="mt8 fst-italic text-muted">
+                                    The attachment must have a correct media type and is made available to public to appear on the list.
+                                </div>
+                            </div>
+                            <div attrs="{'invisible': [('video_type', '!=', 'youtube')]}">
+                                <div class="mt8">
+                                    <label for="yt_id" string="Video or Playlist ID" class="col-3 col-lg-3 o_light_label"/>
+                                    <field name="yt_id" attrs="{'required': [('custom_vid', '=', True), ('video_type', '=', 'youtube')]}"/>
+                                </div>
+                                <div class="mt8">
+                                    <label for="yt_pl" string="Playlist" class="col-3 col-lg-3 o_light_label"/>
+                                    <field name="yt_pl"/>
+                                    <span class="fst-italic text-muted">
+                                        (Check if the ID is for playlist, uncheck for single video)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

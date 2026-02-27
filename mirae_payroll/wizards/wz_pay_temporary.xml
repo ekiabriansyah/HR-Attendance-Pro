@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="wz_pay_temporary_form" model="ir.ui.view">
+        <field name="name">wz.pay.temporary.form</field>
+        <field name="model">wz.pay.temporary</field>
+        <field name="arch" type="xml">
+            <form string="Filter for payroll">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="start_date"/>
+                        </group>
+                        <group>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Generate view not yet paid" name="generate_view_is_not_pay" type="object" class="oe_highlight"/>
+                        <!-- <button string="Generate view all" name="generate_view_all" type="object"/>
+                        <button string="Generate view already paid" name="generate_view_ispay" type="object"/> -->
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wz_pay_temporary" model="ir.actions.act_window">
+        <field name="name"> Generate or View Payroll </field>
+        <field name="res_model">wz.pay.temporary</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    
+</odoo>

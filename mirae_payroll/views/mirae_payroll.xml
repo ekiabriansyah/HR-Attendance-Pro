@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mirae_payroll_tree" model="ir.ui.view">
+        <field name="name">mirae.payroll.tree</field>
+        <field name="model">mirae.payroll</field>
+        <field name="arch" type="xml">
+            <tree create="1" edit="1" js_class="button_in_tree_print">
+                <field name="pay_id"/>
+                <field name="employee_id"/>
+                <field name="department_id" invisible="1"/>
+                <field name="check_in"/>
+                <field name="check_out"/>
+                <field name="balance_hours"/>
+                <field name="punishment"/>
+                <field name="meal"/>
+                <field name="transport"/>
+                <field name="balance"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="search_payroll" model="ir.ui.view">
+        <field name="name">search.payroll</field>
+        <field name="model">mirae.payroll</field>
+        <field name="arch" type="xml">
+            <search string="Employee">
+                <field name="employee_id"/>
+                <filter string="Date" name="check_in" context="{'group_by': 'check_in'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mirae_payroll" model="ir.actions.act_window">
+        <field name="name">Food and Transport Allowance</field>
+        <field name="res_model">mirae.payroll</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'group_by':['pay_id', 'department_id', 'employee_id']}</field>
+    </record>
+
+    <menuitem id="submenu_mirae_pay_temporary_root" name="Payroll" sequence="400" groups="group_user_user_payroll" web_icon="mirae_payroll,static/description/icons8_payroll_64.png" />
+
+    <menuitem id="menu_sub_payroll" name="Payroll" parent="mirae_payroll.submenu_mirae_pay_temporary_root" sequence="5" />
+
+    <menuitem id="submenu_payroll_mirae" name="Food and Transport Allowance" parent="mirae_payroll.menu_sub_payroll" sequence="3" action="action_mirae_payroll"/>
+</odoo>

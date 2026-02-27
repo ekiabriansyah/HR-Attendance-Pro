@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<odoo noupdate="0">
+    <record id="cron_download_data" model="ir.cron">
+        <field name="name">Download Log Data</field>
+        <field eval="True" name="active"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="numbercall">-1</field>
+        <field name="model_id" ref="mirae_attendance.model_device_list"/>
+        <field name="state">code</field>
+        <field name="code">model.get_device_log()</field>
+    </record>
+
+    <record id="cron_check_overtime" model="ir.cron">
+        <field name="name">Check Overtime</field>
+        <field eval="True" name="active"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=2, minute=0, second=0) + timedelta(days=1, hours=-7)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="numbercall">-1</field>
+        <field name="model_id" ref="mirae_attendance.model_hr_attendance"/>
+        <field name="state">code</field>
+        <field name="code">model.create_overtime()</field>
+    </record>
+
+    <record id="cron_check_penalty" model="ir.cron">
+        <field name="name">Check Penalty</field>
+        <field eval="True" name="active"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=2, minute=30, second=0) + timedelta(days=1, hours=-7)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="numbercall">-1</field>
+        <field name="model_id" ref="mirae_attendance.model_hr_attendance"/>
+        <field name="state">code</field>
+        <field name="code">model.create_penalty()</field>
+    </record>
+
+    <record id="cron_check_forget_absen" model="ir.cron">
+        <field name="name">Forget Absen</field>
+        <field eval="True" name="active"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=1, minute=0, second=0) + timedelta(days=1, hours=-7)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="numbercall">-1</field>
+        <field name="model_id" ref="mirae_attendance.model_hr_attendance"/>
+        <field name="state">code</field>
+        <field name="code">model.check_forget()</field>
+    </record>
+
+    <record id="cron_check_forget_absen_hr_leave" model="ir.cron">
+        <field name="name">Forget Absen HR Leave</field>
+        <field eval="True" name="active"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=1, minute=30, second=0) + timedelta(days=1, hours=-7)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="numbercall">-1</field>
+        <field name="model_id" ref="mirae_attendance.model_hr_leave"/>
+        <field name="state">code</field>
+        <field name="code">model.cek_forget_absen()</field>
+    </record>
+
+    <!-- SERVER -->
+
+    <record id="action_download_log" model="ir.actions.server">
+        <field name="name">Download Log</field>
+        <field name="model_id" ref="mirae_attendance.model_device_list"/>
+        <field name="binding_model_id" ref="mirae_attendance.model_device_list"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            if record:
+                record.get_device_log()
+        </field>
+    </record>
+
+    <record id="ir_actions_server_refuse_allocations" model="ir.actions.server">
+        <field name="name">Refuse Allocations</field>
+        <field name="model_id" ref="mirae_attendance.model_hr_leave_allocation"/>
+        <field name="binding_model_id" ref="hr_holidays.model_hr_leave_allocation"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            if records:
+                records.action_refuse()
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="action_manager_approval">
+        <field name="name">HR Refuse</field>
+        <field name="model_id" ref="mirae_attendance.model_hr_leave"/>
+        <field name="binding_model_id" ref="hr_holidays.model_hr_leave" />
+        <field name="state">code</field>
+        <field name="code">
+            if records:
+                records.action_refuse()
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="action_manager_draft">
+        <field name="name">HR Mark As Draft</field>
+        <field name="model_id" ref="mirae_attendance.model_hr_leave"/>
+        <field name="binding_model_id" ref="hr_holidays.model_hr_leave" />
+        <field name="state">code</field>
+        <field name="code">
+            if records:
+                records.action_draft()
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="action_manager_confirm">
+        <field name="name">HR Confirm</field>
+        <field name="model_id" ref="mirae_attendance.model_hr_leave"/>
+        <field name="binding_model_id" ref="hr_holidays.model_hr_leave" />
+        <field name="state">code</field>
+        <field name="code">
+            if records:
+                records.action_confirm()
+        </field>
+    </record>
+</odoo>

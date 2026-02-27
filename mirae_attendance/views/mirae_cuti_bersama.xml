@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mirae_cuti_bersama_tree" model="ir.ui.view">
+        <field name="name">Mirae.cuti.bersama.tree</field>
+        <field name="model">mirae.cuti.public</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_end"/>
+                <field name="year_cuti" widget="text"/>
+                <field name="is_ramadhan" invisible="1"/>
+                <field name="start_hours" attrs="{'invisible':[('is_ramadhan', '=', False)]}" widget="float_time"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_view_cuti_bersama" model="ir.actions.act_window">
+        <field name="name">Cuti Bersama</field>
+        <field name="res_model">mirae.cuti.public</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'default_is_ramadhan': False}</field>
+        <field name="domain">[('is_ramadhan', '=', False)]</field>
+    </record>
+
+    <record id="action_view_ramadhan" model="ir.actions.act_window">
+        <field name="name">Tanggal Ramadhan</field>
+        <field name="res_model">mirae.cuti.public</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'default_is_ramadhan': True}</field>
+        <field name="domain">[('is_ramadhan', '=', True)]</field>
+    </record>
+
+    <menuitem
+        id="menu_cuti_bersama_mirea"
+        name="Cuti Bersama"
+        parent="hr_holidays.menu_hr_holidays_configuration"
+        action="action_view_cuti_bersama"
+    />
+
+    <menuitem
+        id="menu_ramadha_mirea"
+        name="Tanggal Ramadhan"
+        parent="hr_holidays.menu_hr_holidays_configuration"
+        action="action_view_ramadhan"
+    />
+
+</odoo>

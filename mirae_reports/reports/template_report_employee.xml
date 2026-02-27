@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="rekap_employee_report">
+    <t t-call="web.html_container">
+        <t t-call="web.internal_layout">
+            <div class="page">
+                <h3 class="text-center mb32">Report Employee</h3>
+                <table class="table table-bordered mb32" style="table-layout:auto">
+                    <thead>
+                        <tr>
+                            <th class='text-center'>No</th>
+                            <th class='text-center'>Name</th>
+                            <th class='text-center'>Date of Birth</th>
+                            <th class='text-center'>Entry Date</th>
+                            <th class='text-center'>NIK Staff(Employee Number)</th>
+                            <th class='text-center'>Department</th>
+                            <th class='text-center'>NIK</th>
+                            <th class='text-center'>NPWP</th>
+                            <th class='text-center'>Gender</th>
+                            <th class='text-center'>Alamat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="no" t-value="1"/>
+                        <t t-foreach="employee.sorted(key=lambda x: x.department_id.name)" t-as="rec">
+                            <tr>
+                                <td class='text-center'><span t-esc="no"/></td>
+                                <td class='text-right'><span t-esc="rec.name"/></td>
+                                <td class='text-center'><span t-esc="rec.birthday"/></td>
+                                <td class='text-center'><span t-esc="rec.start_date"/></td>
+                                <td class='text-center'><span t-esc="rec.employee_number"/></td>
+                                <td class='text-center'><span t-esc="rec.department_id.name"/></td>
+                                <td class='text-center'><span t-esc="rec.identification_id"/></td>
+                                <td class='text-center'><span t-esc="rec.npwp"/></td>
+                                <td class='text-center'><span t-esc="rec.gender"/></td>
+                                <!-- <td class='text-center' t-if="rec.user_id.partner_id.street" t-esc="rec.user_id.partner_id.street"/>
+                                <td class='text-center' t-if="rec.user_id.partner_id.street2" t-esc="rec.user_id.partner_id.street2"/> -->
+                                <td class='text-center'>
+                                    <t class='text-center' t-if="rec.user_id.partner_id.street"><t t-esc="rec.user_id.partner_id.street"/> - </t>
+                                    <t class='text-center' t-if="rec.user_id.partner_id.street2"><t t-esc="rec.user_id.partner_id.street2"/> - </t>
+                                    <t class='text-center' t-if="rec.user_id.partner_id.city"><t t-esc="rec.user_id.partner_id.city"/> - </t>
+                                    <t class='text-center' t-if="rec.user_id.partner_id.state_id"><t t-esc="rec.user_id.partner_id.state_id.name"/>,</t>
+                                    <t class='text-center' t-if="rec.user_id.partner_id.country_id"><t t-esc="rec.user_id.partner_id.country_id.name"/></t>
+                                </td>
+                                <t t-set="no" t-value="no+1"/>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+                <br/>
+                <div class="row">
+                    <div class="col-6">
+                        <table class="table table-bordered mb32" style="table-layout:auto">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" class='text-center'>Department</th>
+                                    <th colspan="2" class='text-center'>Karyawan</th>
+                                    <th rowspan="2" class='text-center'>Total</th>
+                                </tr>
+                                <tr>
+                                    <th class='text-center'>Laki-laki</th>
+                                    <th class='text-center'>Perempuan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="laki_laki" t-value="0"/>
+                                <t t-set="perempuan" t-value="0"/>
+                                <t t-set="total" t-value="0"/>
+                                <t t-set="total_karyawan" t-value="0"/>
+                                <t t-foreach="department" t-as="rec">
+                                    <t t-set="laki_laki" t-value="len(employee.filtered(lambda x: x.department_id.id == rec.id and x.gender == 'male'))"/>
+                                    <t t-set="perempuan" t-value="len(employee.filtered(lambda x : x.department_id.id == rec.id and x.gender == 'female'))"/>
+                                    <t t-set="total" t-value="len(employee.filtered(lambda x : x.department_id.id == rec.id))"/>
+                                    <t t-set="total_karyawan" t-value="len(employee.filtered(lambda x: x.department_id))"/>
+                                    <tr>
+                                        <td class='text-right'><span t-esc="rec.name"/></td>
+                                        <td class='text-center'><span t-esc="laki_laki"/></td>
+                                        <td class='text-center'><span t-esc="perempuan"/></td>
+                                        <td class='text-center'><span t-esc="total"/></td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td class='text-center'><p>Total Karyawan</p></td>
+                                    <td colspan="3" class='text-center'><span t-esc="total_karyawan"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+             </div>
+        </t>
+    </t>
+</template>
+
+</odoo>

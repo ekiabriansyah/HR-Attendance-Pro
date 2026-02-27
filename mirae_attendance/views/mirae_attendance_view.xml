@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_attendance_tree" model="ir.ui.view">
+        <field name="name">mirae_attendance.attendance.tree</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="js_class">button_in_tree</attribute>
+                <attribute name="edit">false</attribute>
+                <attribute name="delete">false</attribute>
+            </xpath>
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="employee_number"/>
+                <field name="isdate"/>
+                <field name="isdays"/>
+                <field name="isreward" invisible="True"/>
+            </xpath>
+            <xpath expr="//field[@name='worked_hours']" position="after">
+                <field name="balance_hours" widget="float_time"/>
+                <field name="status" widget="badge"
+                    decoration-warning="status in ('in','out')"
+                    decoration-danger="status == 'not'"
+                    decoration-success="status == 'overtime'"
+                />
+                <field name="ispay" invisible="1"/>
+                <field name="is_staff" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mirae_hr_attendance_view_form" model="ir.ui.view">
+        <field name="name">mirae_attendance.attendance.form</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="create">false</attribute>
+                <attribute name="edit">false</attribute>
+                <attribute name="delete">false</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_attendance_kanban" model="ir.ui.view">
+        <field name="name">mirae_attendance.attendance.kanban</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_hr_attendance_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="js_class">button_in_kanban</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_attendance_view_filter" model="ir.ui.view">
+        <field name="name">mirae_attendance_view_filter</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='employee_id']" position="after">
+                <field name="employee_number"/>
+                <field name="status"/>
+            </xpath>
+
+            <xpath expr="//search/group/filter[@name='employee']" position="after">
+                <filter string="Date" name="isdate" context="{'group_by': 'isdate'}"/>
+                <filter string="Staff" name="is_staff" context="{'group_by': 'is_staff'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- HR Leave Allocation -->
+    <record id="view_attendance_form" model="ir.ui.view">
+        <field name="name">inherit.mirae_attendance.leave.allocation.form</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_form_manager"/>
+        <field name="arch" type="xml">
+            <field name="employee_ids" position="after">
+                <field name="type_create" invisible="1"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="mirae_hr_leave_view_tree" model="ir.ui.view">
+        <field name="name">mirae_attendance.hr.leave.view.tree</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="request_date_from"/>
+                <field name="keterangan_potongan"/>
+            </xpath>
+            <xpath expr="//field[@name='date_from']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_to']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_validate']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mirae_hr_leave_allocation_view_tree" model="ir.ui.view">
+        <field name="name">mirae_attendance.hr.leave.allocation.view.tree</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_validate']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Invisible Menu  -->
+    <record id="hr_attendance.menu_hr_attendance_my_attendances" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, False, [ref('mirae_attendance.make_invisible')])]"/>
+    </record>
+
+    <record id="hr_attendance.menu_hr_attendance_kiosk_no_user_mode" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, False, [ref('mirae_attendance.make_invisible')])]"/>
+    </record>
+
+    <!-- Leave -->
+
+</odoo>
+

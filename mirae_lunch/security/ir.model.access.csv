@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+mirae_lunch.access_mirae_lunch,access_mirae_lunch,mirae_lunch.model_mirae_lunch,lunch.group_lunch_user,1,1,1,1
+mirae_lunch.access_mirae_lunch_ticket,access_mirae_lunch_ticket,mirae_lunch.model_mirae_lunch_ticket,lunch.group_lunch_user,1,1,1,1
+mirae_lunch.access_mirae_lunch_message,access_mirae_lunch_message,mirae_lunch.model_mirae_lunch_message,lunch.group_lunch_user,1,1,1,1

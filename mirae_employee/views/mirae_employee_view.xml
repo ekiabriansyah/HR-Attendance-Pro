@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">mirae_employee.employee.form</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml"> 
+            <field name="mobile_phone" position="before">
+                <field name="employee_number"/>
+            </field>
+            <field name="coach_id" position="after">
+                <field name="staff"/>
+                <field name="dif_staff" attrs="{'invisible': [('staff', '=', False)]}"/>
+            </field>
+            <field name="address_home_id" position="before">
+                <field name="religion"/>
+            </field>
+            <field name="identification_id" position="after">
+                <field name="npwp"/>
+            </field>
+            <xpath expr="//field[@name='mobile_phone']" position="replace">
+                <label for="mobile_phone" string="Ekstension"/>
+                <field  name="mobile_phone"/>    
+            </xpath>           
+            <xpath expr="//field[@name='mobile_phone']" position="attributes">
+                <attribute name="nolabel">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_phone']" position="replace">
+                <label for="work_phone" string="Phone Mobile"/>
+                <field  name="work_phone"/>    
+            </xpath>           
+            <xpath expr="//field[@name='work_phone']" position="attributes">
+                <attribute name="nolabel">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='payroll_group']" position="after">
+                <group string="Tanggal Kerja" name="work_start_group">
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                </group>
+            </xpath>
+            <xpath expr="//page[@name='hr_settings']" position="after">
+                <page name="hr_settings" string="List Kontrak" groups="hr.group_hr_user" attrs="{'invisible': [('dif_staff', '=', False)]}">
+                    <group>
+                        <group string="Uang Yang diterima" name="uang_terima">
+                            <field name="uang_makan" attrs="{'required': [('dif_staff', '=', True)]}"/>
+                            <field name="uang_transport" attrs="{'required': [('dif_staff', '=', True)]}"/>
+                            <field name="rewards" attrs="{'required': [('dif_staff', '=', True)]}"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_public_view_form" model="ir.ui.view">
+        <field name="name">mirae_employee.employee.public.form</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>
+        <field name="arch" type="xml"> 
+            <field name="mobile_phone" position="before">
+                <field name="employee_number"/>
+            </field>
+            <field name="coach_id" position="after">
+                <field name="staff"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_employee_tree" model="ir.ui.view">
+        <field name="name">mirae_employee.employee.tree</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="employee_number"/>
+            </xpath>            
+        </field>
+    </record>
+
+    <record id="hr_employee_public_view_tree" model="ir.ui.view">
+        <field name="name">mirae_employee.employee.tree</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="employee_number"/>
+            </xpath>            
+        </field>
+    </record>
+
+    <record id="hr_kanban_view_employees" model="ir.ui.view">
+        <field name="name">mirae_employee.employee.kanban</field>
+        <field name="model">hr.employee</field>        
+        <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+               <attribute name="js_class">btn_kanban_employee</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="before">                
+                <field name="employee_number"/>
+                <br/>
+            </xpath>               
+        </field>
+    </record>
+
+    <record id="hr_employee_public_view_kanban" model="ir.ui.view">
+        <field name="name">mirae_employee.employee.kanban.public</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">                
+                <field name="employee_number"/>
+                <br/>
+            </xpath>               
+        </field>
+    </record>
+
+    <record id="view_employee_filter" model="ir.ui.view">
+        <field name="name">mirae_employee.employee.search</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='name']" position="after">
+                <field name="employee_number"/>
+            </xpath>                      
+
+            <xpath expr="//search/filter[@name='inactive']" position="after">                
+                <filter name="staff" string="Is Staff" domain="[('staff', '=', True)]"/>
+                <filter name="non_staff" string="Not Staff" domain="[('staff', '=', False)]"/>
+            </xpath>            
+        </field>
+    </record>
+
+    <record id="hr_employee_public_view_search" model="ir.ui.view">
+        <field name="name">mirae_employee.employee.search.public</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='name']" position="after">
+                <field name="employee_number"/>
+            </xpath>                      
+
+            <xpath expr="//search/filter[@name='archived']" position="after">                
+                <filter name="staff" string="Is Staff" domain="[('staff', '=', True)]"/>
+                <filter name="non_staff" string="Not Staff" domain="[('staff', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

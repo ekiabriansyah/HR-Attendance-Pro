@@ -1,0 +1,96 @@
+.o_mirae_lunch_portal_container {
+    .o_mirae_lunch_portal {
+        width: 90%;
+        height: 90%;
+    }
+
+    .o_mirae_lunch_portal_btn {
+        z-index: 20;
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding: 0;
+        margin: 1rem;
+        width: fit-content;
+    }
+
+    .o_mirae_lunch_portal_clock {
+        z-index: 20;
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 1rem;
+        margin: 1rem;
+        width: fit-content;
+        font-size: 2.5rem;
+        text-align: center;
+        text-shadow: 1px 1px 0 #ccc, -1px 1px 0 #ccc, -1px -1px 0 #ccc, 1px -1px 0 #ccc;
+    }
+
+    .o_mirae_lunch_portal_stat {
+        margin-top: auto;
+    }
+
+    .o_mirae_lunch_portal_info {
+        display: initial;
+        position: relative;
+    }
+
+    .o_mirae_lunch_portal_data {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: rgba(206, 212, 218, 0.9);
+        font-size: 3rem;
+    }
+
+    .o_mirae_lunch_portal_emp {
+        font-size: 4rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+
+        .fa {
+            margin-right: 0.5rem;
+        }
+
+        .fa-check-circle {
+            color: #28a745;
+        }
+
+        .fa-exclamation-triangle {
+            color: #dc3545;
+        }
+    }
+
+    .o_mirae_lunch_portal_vid {
+        video {
+            position: absolute;
+            object-fit: cover;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        iframe {
+            position: absolute;
+            object-fit: cover;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: no-repeat center;
+            pointer-events: none;
+        }
+    }
+
+    .stat-counter {
+        font-size: 4rem;
+    }
+}

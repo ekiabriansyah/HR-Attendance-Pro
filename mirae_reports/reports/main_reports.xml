@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="attendance_employee_report_action" model="ir.actions.report">
+            <field name="name">Reporting Analyze Attendance</field>
+            <field name="model">wz.reporting.attendance</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mirae_reports.attendance_employee_report</field>
+            <field name="report_file">mirae_reports.attendance_employee_report</field>
+            <field name="print_report_name">(object._get_report_base_filename())</field>
+            <field name="binding_type">report</field>
+        </record>
+
+        <record id="action_report_attendance_detail_xlsx" model="ir.actions.report">
+            <field name="name">Reporting Analyze Attendance</field>
+            <field name="model">wz.reporting.attendance</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">mirae_reports.mirae_report_attendance_detail_xls</field>
+            <field name="report_file">mirae_reports.mirae_report_attendance_detail_xls</field>
+            <field name="binding_model_id" ref="model_wz_reporting_attendance"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Employee -->
+        <record id="rekap_employee_report_action" model="ir.actions.report">
+            <field name="name">Reporting Analyze Employee</field>
+            <field name="model">wz.reporting.attendance</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mirae_reports.rekap_employee_report</field>
+            <field name="report_file">mirae_reports.rekap_employee_report</field>
+            <field name='paperformat_id' ref="mirae_base.paperformat_landscape"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <record id="jatah_cuti_report_action" model="ir.actions.report">
+            <field name="name">Reporting Analyze Employee</field>
+            <field name="model">wz.reporting.jatah.cuti</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mirae_reports.jatah_cuti_report</field>
+            <field name="report_file">mirae_reports.jatah_cuti_report</field>
+            <field name='paperformat_id' ref="mirae_base.paperformat_portrait"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <record id="action_report_jatah_cuti_xlsx" model="ir.actions.report">
+            <field name="name">Reporting Jatah Cuti</field>
+            <field name="model">wz.reporting.jatah.cuti</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">mirae_reports.mirae_report_jatah_cuti_xls</field>
+            <field name="report_file">mirae_reports.mirae_report_jatah_cuti_xls</field>
+            <field name="binding_model_id" ref="model_wz_reporting_jatah_cuti"/>
+            <field name="binding_type">report</field>
+        </record>
+</odoo>

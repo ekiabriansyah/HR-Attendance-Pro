@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- view config -->
+    <record id="ld_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">ld.res.config.settings.view.form.inherit.hr.attendance</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="85"/>
+        <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div/div[@name='overtime_settings']" position="after">
+                <h2>Financial Regulations</h2>
+                <div class="row mt16 o_settings_container" name="financial_regulations_setting">
+                    <div class="mt16 row" title="Financial Regulations">
+                        <div class="col-6">
+                            <label for="work_time" string="Work time" class="col-3 col-lg-3 o_light_label"/>
+                            <field name="work_time" class="col-lg-4 p-0"/>hours
+                        </div>
+                        <div class="col-6">
+                            <label for="allowance_meal" string="Allowance Meal" class="col-4 col-lg-4 o_light_label"/>
+                            Rp.<field name="allowance_meal" class="col-lg-4 p-0" attrs="{'required': [('hr_attendance_overtime', '=', True)]}"/>
+                        </div>
+                        <div class="col-6">
+                            <label for="punishment" string="Punishment" class="col-3 col-lg-3 o_light_label"/>
+                            Rp.<field name="punishment" class="col-lg-4 p-0"/>/ hours
+                        </div>
+                        <div class="col-6">
+                            <label for="allowance_transport" string="Allowance Transport" class="col-4 col-lg-4 o_light_label"/>
+                            Rp.<field name="allowance_transport" class="col-lg-4 p-0"/>
+                        </div>
+                    </div>
+                </div>
+                <h2>Leave Allowance</h2>
+                <div class="row mt16 o_settings_container" name="leave_allowance_setting">
+                    <div class="mt16 row" title="Leave Allowance">
+                        <div class="col-6">
+                            <label for="type_leave" string="Leave Allowance" class="col-3 col-lg-3 o_light_label"/>
+                            <field name="type_leave" class="col-lg-6 p-0"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

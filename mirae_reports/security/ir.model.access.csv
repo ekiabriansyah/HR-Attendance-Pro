@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wz_reporting_attendance,access_wz_reporting_attendance,model_wz_reporting_attendance,,1,1,1,1
+access_wz_reporting_jatah_cuti,access_wz_reporting_jatah_cuti,model_wz_reporting_jatah_cuti,,1,1,1,1

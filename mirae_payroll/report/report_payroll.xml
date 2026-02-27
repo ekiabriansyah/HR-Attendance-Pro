@@ -1,0 +1,83 @@
+<odoo>
+    <template id="payroll_report_report_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <div class="row">
+                    <div class="col-12">
+                        <h2 t-esc="pay_periode"/>
+                    </div>
+                </div>
+                <hr/>
+                <table class="table table-bordered" style="border-style: solid">
+                    <thead>
+                        <tr>
+                            <th class='text-center'><span>No</span></th>
+                            <!-- <th class='text-center'><span>Batch Payment</span></th> -->
+                            <th class='text-center'><span>Employee</span></th>
+                            <th class='text-center'><span>User ID</span></th>
+                            <th class='text-center'><span>Tanggal</span></th>
+                            <th class='text-center'><span>Transport</span></th>
+                            <th class='text-center'><span>Meal</span></th>
+                            <th class='text-center'><span>Punishment</span></th>
+                            <th class='text-center'><span>Net</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="no" t-value="1"/>
+                        <t t-set="net" t-value="0"/>
+                        <t t-foreach="payroll.mapped('department_id')" t-as="dep">
+                            <tr>
+                                <td class="text-right" style="font-size:14px; font-weight: bold; background-color:yellow;" colspan="8"><span t-esc="dep.name"/></td>
+                            </tr>
+                        <t t-foreach="payroll.filtered(lambda x : x.department_id.id == dep.id).mapped('employee_id')" t-as="emp">
+                            <t t-set="trans_user" t-value="sum(payroll.filtered(lambda x : x.employee_id.id == emp.id).mapped('transport'))"/>
+                            <t t-set="punish_user" t-value="sum(payroll.filtered(lambda x : x.employee_id.id == emp.id).mapped('punishment'))"/>
+                            <t t-set="meal_user" t-value="sum(payroll.filtered(lambda x : x.employee_id.id == emp.id).mapped('meal'))"/>
+                            <t t-set="net_user" t-value="trans_user + meal_user - (punish_user)"/>
+                            <tr>
+                                <td class='text-center' style="font-size:14px; background-color:yellow; font-weight: bold;" colspan="4" ><span t-esc="emp.name"/></td>
+                                <td style="background-color:yellow; font-weight: bold;"><span t-esc="trans_user"/></td>
+                                <td style="background-color:yellow; font-weight: bold;"><span t-esc="meal_user"/></td>
+                                <td style="background-color:yellow; font-weight: bold;"><span t-esc="punish_user"/></td>
+                                <td style="background-color:yellow; font-weight: bold;"><span t-esc="net_user"/></td>
+                            </tr>
+                            <t t-foreach="payroll.filtered(lambda x : x.employee_id.id == emp.id).sorted(key=lambda r: r.check_in)" t-as="pay">
+                                <tr>
+                                    <td class='text-center'><span t-esc="no"/></td>
+                                    <!-- <td><span t-esc="pay.pay_id.name"/></td> -->
+                                    <td><span t-esc="pay.employee_id.name"/></td>
+                                    <td><span t-esc="pay.employee_id.employee_number"/></td>
+                                    <td><span t-esc="pay.check_in.strftime('%Y-%m-%d')" t-options="{'widget': 'date'}"/></td>
+                                    <td><span t-esc="pay.transport"/></td>
+                                    <td><span t-esc="pay.meal"/></td>
+                                    <td><span t-esc="pay.punishment"/></td>
+                                    <td>
+                                        <t t-set="net" t-value="pay.transport + pay.meal - (pay.punishment)"/>
+                                        <span t-esc="net"/>
+                                    </td>
+                                        <t t-set="no" t-value="no+1"/>
+                                </tr>
+                            </t>
+                        </t>
+                        </t>
+                        <tr>
+                            <td><span></span></td>
+                            <td colspan="3" class="text-center" style="font-size:18px;"><span>Total</span></td>
+                            <td><span t-esc="transport"/></td>
+                            <td><span t-esc="meal"/></td>
+                            <td><span t-esc="punishment"/></td>
+                            <td><span t-esc="bersih"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_payroll_batch_report">
+        <t t-call="web.html_container">
+            <t t-call="mirae_payroll.payroll_report_report_document"/>
+        </t>
+    </template>
+
+</odoo>

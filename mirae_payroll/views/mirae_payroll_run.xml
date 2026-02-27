@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mirae_payrol_run_tree" model="ir.ui.view">
+        <field name="name">mirae.payroll.run.tree</field>
+        <field name="model">mirae.payroll.run</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0">
+                <field name="name"/>
+                <field name="from_date"/>
+                <field name="to_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="mirae_payroll_run_form" model="ir.ui.view">
+        <field name="name">mirae.payroll.run.form</field>
+        <field name="model">mirae.payroll.run</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h1>
+                        <field name="name" readonly="True"/>
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="from_date"/>
+                            <field name="to_date"/>
+                        </group>
+                    </group>
+                    <!-- <button string="Compute Summary" name="compute_summary" type="object" class="btn btn-primary"/> -->
+                    <notebook>
+                        <page name="employee_batch_detail" string="Employee Detail">
+                            <field name="pay_ids" widget="section_and_note_one2many" readonly='1'>
+                                <tree editable="bottom" edit="0" create="0">
+                                    <field name="employee_id"/>
+                                    <field name="punishment"/>
+                                    <field name="meal"/>
+                                    <field name="transport"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <!-- <page name="employee_batch_summary" string="Employee Summary">
+                            <field name="pay_summary_ids" widget="section_and_note_one2many">
+                                <tree editable="bottom" edit="0" create="0">
+                                    <field name="employee_id"/>
+                                    <field name="tot_punishment"/>
+                                    <field name="tot_meal"/>
+                                    <field name="tot_transport"/>
+                                </tree>
+                            </field>
+                        </page> -->
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="actions_mirae_payroll_run" model="ir.actions.act_window">
+        <field name="name"> Payroll Batch Food and Transport Allowance </field>
+        <field name="res_model">mirae.payroll.run</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_sub_payroll_batch"
+        name="Payroll Batch"
+        parent="mirae_payroll.submenu_mirae_pay_temporary_root"
+        sequence="7"
+        />
+    
+    <menuitem
+        id="submenu_payroll_batch_mirae"
+        name="Food and Transport Allowance"
+        parent="mirae_payroll.menu_sub_payroll_batch"
+        sequence="3"
+        action="actions_mirae_payroll_run"/>
+</odoo>

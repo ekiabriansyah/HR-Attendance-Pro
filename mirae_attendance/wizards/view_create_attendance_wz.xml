@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="create_attendance_form_wiz" model="ir.ui.view">
+        <field name="name">create.contract.form.wiz</field>
+        <field name="model">create.attendance.wizard</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name='isforget' invisible="1" widget='radio' options="{'horizontal': true}"/>
+                    </group>
+                    <group string="Absen Perjalanan Dinas" attrs="{'invisible': [('isforget', 'in', ('in', 'out', 'manual'))]}">
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="isdate"/>
+                        </group>
+                        <group>
+                            <field name="check_in"/>
+                            <field name="check_out"/>
+                        </group>
+                    </group>
+                    <group string="Forget Absen" attrs="{'invisible': [('isforget', 'in', ['dinas', 'manual'])]}">
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="isdate"/>
+                        </group>
+                        <group>
+                            <field name="check_in" attrs="{'invisible': [('isforget', '!=', 'in')]}"/>
+                            <field name="check_out" attrs="{'invisible': [('isforget', '!=', 'out')]}"/>
+                        </group>
+                    </group>
+                    <group string="Manual Entry" attrs="{'invisible': [('isforget', 'in', ['dinas', 'in','out'])]}">
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="isdate"/>
+                        </group>
+                        <group>
+                            <field name="check_in"/>
+                            <field name="check_out"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Save" name="create_attendance" type="object" class="oe_highlight"/>
+                        <button string="No" class="btn-default" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="forget_refuse_attendance_form_wiz" model="ir.ui.view">
+        <field name="name">forget.refuse.attendance.wiz</field>
+        <field name="model">forget.refuse.attendance.wizard</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name='isforget' widget='radio' options="{'horizontal': true}"/>
+                    </group>
+                    <group string="Forget Absen">
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="isdate"/>
+                        </group>
+                        <group>
+                            <label for="time" string="Check In" attrs="{'invisible':[('isforget', '=', 'out')]}"/>
+                            <label for="time" string="Check Out" attrs="{'invisible':[('isforget', '=', 'in')]}"/>
+                            <field name="time" nolabel="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Save" name="create_attendance" type="object" class="oe_highlight"/>
+                        <button string="No" class="btn-default" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wz_refuse_add_forget_absen" model="ir.actions.act_window">
+        <field name="name"> Forget Absen </field>
+        <field name="res_model">forget.refuse.attendance.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

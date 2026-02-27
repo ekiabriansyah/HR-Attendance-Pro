@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<data>
+		<template id="surat_tugas_report" name="Surat Tugas Document">
+			<t t-call="web.html_container">
+				<t t-foreach="docs" t-as="o">
+					<t t-call='web.basic_layout'>
+                        <div class="page">
+                            <div class="row">
+                                <div class="col-4">
+                                    <div class="row">
+                                        <img t-if="o.employee_company_id.logo" t-att-src="image_data_uri(o.employee_company_id.logo)" style="max-height: 45px; max-widht: 20px;" alt="Logo"/>
+                                        <!-- <h3 style="padding-left: 25px;">Surat Tugas</h3> -->
+                                    </div>
+                                </div>
+                                <div class='col-2 text-center'/>
+                                <div class='col-6 text-center'>
+                                    <table class="table table-bordered">
+                                        <tr>
+                                            <td>Doc No</td>
+                                            <td colspan="3">F/MAP/GA PSN-014</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dept</td>
+                                            <td>GA PSN</td>
+                                            <td>Revision No</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Effective date </td>
+                                            <td>17-Nov-21</td>
+                                            <td>Revised Date</td>
+                                            <td>0</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row" style="padding-top: 25px;">
+                                <div class="col-6">
+                                    <div class="row">
+                                        <h3>Surat Tugas</h3>
+                                    </div>
+                                    <div class="row">
+                                        <div>
+                                            <input class="col-1" type="checkbox" id="oe_import_tracking"/><span>Perjalanan Dinas ke Luar Kota</span>
+                                        </div>
+                                        <div>
+                                            <input class="col-1" type="checkbox" id="oe_import_tracking"/><span>Training/Seminar/Lokalkarya</span>
+                                        </div>
+                                        <div>
+                                            <input class="col-1" type="checkbox" id="oe_import_tracking"/><span>Tugas Khusus Management</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6" style="padding-top: 65px;">
+                                    <div class="row">
+                                        <div class="col"><span t-esc="o.employee_company_id.name"/></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col"><span t-esc="o.employee_company_id.city"/>,
+                                            <!-- <span t-esc="o.request_date_from"/> -->
+                                            <strong>....................................</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr/>
+                            <div class="row" style="border: 1px solid black;">
+                                <div class="col-12">
+                                    <div class="row" style="padding-top: 25px;">
+                                        <div class="col-2"><span>Nama</span></div>
+                                        <div class="col-10">: <span t-esc="o.employee_id.name"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-top: 25px;">
+                                        <div class="col-2"><span>Jabatan</span></div>
+                                        <div class="col-10">: <span t-esc="o.employee_id.job_title"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-top: 25px;">
+                                        <div class="col-2"><span>Department</span></div>
+                                        <div class="col-10">: <span t-esc="o.employee_id.department_id.name"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-top: 25px;">
+                                        <div class="col-2"><span>Tujuan Tugas</span></div>
+                                        <div class="col-10">: <span t-esc="o.name"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-top: 25px;">
+                                        <div class="col-2"><span>Tanggal </span></div>
+                                        <div class="col-3">: <span t-esc="o.request_date_from"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                        <div class="col-1 text-center"> 
+                                            <span>s/d</span>
+                                            <!-- <div class="border-bottom border-dark"/> -->
+                                        </div>
+                                        <div class="col-3">
+                                            <span t-esc="o.request_date_to"/> 
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                        <div class="col-1 text-center"> 
+                                            <span>Selama</span>
+                                            <!-- <div class="border-bottom border-dark"/> -->
+                                        </div>
+                                        <div class="col-2">
+                                            <span t-esc="o.duration_display"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding-top: 25px;">
+                                        <div class="col-2"><span>Fasilitas</span></div>
+                                        <div>
+                                            <input class="col-1" type="checkbox" id="oe_import_tracking"/><span>Kendaraan Dinas</span>
+                                        </div>
+                                        <div>
+                                            <input class="col-1" type="checkbox" id="oe_import_tracking"/><span>Transportasi Umum: Peswat/KAI/Bus</span>
+                                        </div>
+                                        <div>
+                                            <input class="col-1" type="checkbox" id="oe_import_tracking"/><span>Akomodasi Hotel/Penginapan</span>
+                                        </div>
+                                        <div>
+                                            <input class="col-1" type="checkbox" id="oe_import_tracking"/><span>Passport</span>
+                                        </div>
+                                        <div>
+                                            <input class="col-1" type="checkbox" id="oe_import_tracking"/><span>Visa ke Negara</span>
+                                        </div>
+                                        <div>
+                                            <input class="col-1" type="checkbox" id="oe_import_tracking"/><span>Lain-lain</span>
+                                            <br/>
+                                            <div style="padding-left: 75px;"><span>Keterangan:</span></div>
+                                            <br/>
+                                            <br/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class='row' style="page-break-inside: avoid; padding-top: 5px;">
+								<div class='col-4'>
+									<div class='row text-center' style='margin-bottom:90px;'>
+										<div class='col-12 text-center'>
+											Request by, 
+										</div>
+									</div>
+									<div class='row text-center'>
+                                        <!-- <div><span t-esc="o.employee_id.name"/></div> -->
+										<div class='col-4 text-center'>
+											
+										</div>
+										<div class='col-4 border-bottom border-dark'/>
+										<div class='col-4 '></div>
+                                        <div><span t-esc="o.employee_id.name"/></div>
+									</div>
+								</div>
+                                <div class='col-4'>
+									<div class='row text-center' style='margin-bottom:90px;'>
+										<div class='col-12 text-center'>
+											Approved by, 
+										</div>
+									</div>
+									<div class='row text-center'>
+                                        <!-- <div><span t-esc="o.second_approver_id.name"/></div> -->
+										<div class='col-4 text-center'>
+											
+										</div>
+										<div class='col-4 border-bottom border-dark'/>
+										<div class='col-4 '></div>
+                                        <div><p>Manager</p></div>
+                                        <!-- <div><span t-esc="o.employee_id.parent_id.name"/></div> -->
+									</div>
+								</div>
+                                <div class='col-4'>
+									<div class='row text-center' style='margin-bottom:90px;'>
+										<div class='col-12 text-center'>
+											Acknowledged by, 
+										</div>
+									</div>
+									<div class='row text-center'>
+                                        <!-- <div><span t-esc="o.first_approver_id.name"/></div> -->
+										<div class='col-4 text-center'>
+											
+										</div>
+										<div class='col-4 border-bottom border-dark'/>
+										<div class='col-4 '></div>
+										<div><p>HR</p></div>
+									</div>
+								</div>
+                            </div>
+                        </div>
+                    </t>
+				</t>
+			</t>
+		</template>
+
+        <record id="action_print_surat_tugas" model="ir.actions.report">
+            <field name="name">Surat Tugas</field>
+            <field name="model">hr.leave</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mirae_reports.surat_tugas_report</field>
+            <field name="report_file">mirae_reports.surat_tugas_report</field>
+            <field name="print_report_name">'Surat Tugas - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="hr_holidays.model_hr_leave"/>
+            <field name='paperformat_id' ref="mirae_base.a4_dpi_100_paperformat_data"/>
+            <field name='groups_id' eval="[(4, ref('hr_holidays.group_hr_holidays_user'))]"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

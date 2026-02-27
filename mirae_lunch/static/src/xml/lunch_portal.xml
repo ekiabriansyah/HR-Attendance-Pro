@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xml:space="preserve">
+
+    <t t-name="mirae_lunch.MiraeLunchPortal" owl="1">
+        <div class="o_mirae_lunch_portal_container o_home_menu_background d-flex flex-column align-items-center justify-content-center h-100 text-center">
+            <span class="o_mirae_lunch_portal_backdrop position-absolute top-0 start-0 end-0 bottom-0 bg-black-25"/>
+            <div t-attf-class="o_mirae_lunch_portal flex-grow-1 flex-md-grow-0 card p-3 pb-0 m-3">
+                <div class="card-body d-flex flex-column px-3 pb-3 pt-0">
+                    <div class="row o_mirae_lunch_portal_info h-100 py-2">
+                        <div class="o_mirae_lunch_portal_vid">
+                            <video autoplay="" muted="" loop="">
+                                <source src="/mirae_lunch/static/img/video.mp4" type="video/mp4"/>
+                            </video>
+                        </div>
+                        <div class="o_mirae_lunch_portal_btn">
+                            <button class="btn btn-sm btn-link" name="refresh" alt="Reload Page">
+                                <i class="fa fa-refresh"/>
+                            </button>
+                        </div>
+                        <div class="o_mirae_lunch_portal_clock"/>
+                        <div class="o_mirae_lunch_portal_data">
+                            <div>
+                                <div class="o_mirae_lunch_portal_emp">{Employee}</div>
+                                <div class="o_mirae_lunch_portal_msg">{Message}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row o_mirae_lunch_portal_stat">
+                        <div class="col-4 py-3 bg-primary">
+                            <p class="h2 pt-2 mb-3">Ticket Quantity</p>
+                            <p class="h2 my-3 stat-counter">
+                                <i class="fa fa-ticket me-3"/>
+                                <span class="o_mirae_lunch_ticket_qty">0</span>
+                            </p>
+                        </div>
+                        <div class="col-4 py-3 bg-warning">
+                            <p class="h2 pt-2 mb-3">Used Tickets</p>
+                            <p class="h2 my-3 stat-counter">
+                                <i class="fa fa-ticket me-3"/>
+                                <span class="o_mirae_lunch_used_qty">0</span>
+                            </p>
+                        </div>
+                        <div class="col-4 py-3 bg-info">
+                            <p class="h2 pt-2 mb-3">Remaining Tickets</p>
+                            <p class="h2 my-3 stat-counter">
+                                <i class="fa fa-ticket me-3"/>
+                                <span class="o_mirae_lunch_remain_qty">0</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</template>

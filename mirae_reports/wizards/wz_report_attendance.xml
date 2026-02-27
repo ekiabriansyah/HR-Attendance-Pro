@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wiz_reporting_attendance_detail_form" model="ir.ui.view">
+        <field name="name">wz.reporting.attendance.form</field>
+        <field name="model">wz.reporting.attendance</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group name="periode">
+                        <!-- <group attrs="{'invisible': [('type_report', '=', 'attendance')]}"> -->
+                            <!-- <field name="report_type" widget="radio" options="{'horizontal': true}" required="1"/> -->
+                        <!-- </group> -->
+                        <group attrs="{'invisible': [('type_report', '=', 'attendance')]}">
+                            <field name="departmant_id" attrs="{'required': [('type_report', '=', 'employee')]}"/>
+                            <field name="staff"/>
+                        </group>
+                        <group attrs="{'invisible': [('type_report', '=', 'attendance')]}">
+                            <field name="all_employee"/>
+                        </group>
+                        <group attrs="{'invisible': [('type_report', '=', 'employee')]}">
+                            <field name="date_from" attrs="{'required': [('type_report', '=', 'attendance')]}"/>
+                            <field name="date_to" attrs="{'required': [('type_report', '=', 'attendance')]}"/>
+                            <field name="type_report" invisible="1"/>
+                        </group>
+                        <group attrs="{'invisible': [('type_report', '=', 'employee')]}">
+                            <field name="all_employee"/>
+                            <field name="staff"/>
+                        </group>
+                        <label for="employee_ids" string="Employee"/>
+                        <field name="employee_ids"  widget='many2many_tags' options="{'no_create': True, 'no_create_edit':True}"/>
+                    </group>
+                    <footer>
+                        <button string="Generate PDF" name="generate_pdf" type="object" class="oe_highlight"/>
+                        <button string="Generate Excel" name="generate_detail_xls" type="object" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wiz_reporting_attendance_detail" model="ir.actions.act_window">
+        <field name="name"> Reporting Analyze Attendance</field>
+        <field name="res_model">wz.reporting.attendance</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'default_type_report': 'attendance'}</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_wiz_reporting_employee_detail" model="ir.actions.act_window">
+        <field name="name"> Reporting Analyze Employee</field>
+        <field name="res_model">wz.reporting.attendance</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'default_type_report': 'employee'}</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_report_attendance_root"
+        name="Reporting"
+        parent="hr_attendance.menu_hr_attendance_root"
+        groups="hr_attendance.group_hr_attendance_user"
+        sequence="40"/>
+    
+    <menuitem
+        id="menu_hr_attendance_report2"
+        name="Reporting"
+        parent="menu_report_attendance_root"
+        action="hr_attendance.hr_attendance_report_action"
+        groups="hr_attendance.group_hr_attendance_user"/>
+
+    <menuitem 
+        id="wiz_reporting_attendance_detail_report_menu"
+        name="Reporting Attendance Detail"
+        action="action_wiz_reporting_attendance_detail"
+        parent="menu_report_attendance_root"
+        sequence="60"/>
+    
+    <menuitem 
+        id="wiz_reporting_employee_detail_report_menu"
+        name="Reporting Employee Detail"
+        action="action_wiz_reporting_employee_detail"
+        parent="menu_report_attendance_root"
+        sequence="80"/>
+    
+    <record id="hr_attendance.menu_hr_attendance_report" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, False, [ref('mirae_attendance.make_invisible')])]"/>
+    </record>
+
+</odoo>

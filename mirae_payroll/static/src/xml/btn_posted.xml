@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <t t-name="button_payroll_list.ListView.Buttons" t-inherit="web.ListView.Buttons">
+        <xpath expr="//*[@class='btn btn-primary o_list_button_add']" position="replace">
+            <button type="button" class="btn btn-primary ms-0" t-on-click="OnGeneratePayrolltListClick">
+               Generate / View
+            </button>
+            <button type="button" class="btn btn-primary ms-1" t-on-click="OnAPayrolltListClick">
+               Post
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="button_print_payroll_list.ListView.Buttons" t-inherit="web.ListView.Buttons">
+        <xpath expr="//*[@class='btn btn-primary o_list_button_add']" position="replace">
+            <button type="button" class="btn btn-primary ms-0" t-on-click="OnPrintPayrolltListClick">
+               <i class="fa fa-print me-1"></i> Print
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="button_print_rewards_list.ListView.Buttons" t-inherit="web.ListView.Buttons">
+        <xpath expr="//*[@class='btn btn-primary o_list_button_add']" position="replace">
+            <button type="button" class="btn btn-primary ms-0" t-on-click="OnPrintRewardstListClick">
+               <i class="fa fa-print me-1"></i> Print
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="button_payroll_craft_list.ListView.Buttons" t-inherit="web.ListView.Buttons">
+        <xpath expr="//*[@class='btn btn-primary o_list_button_add']" position="replace">
+            <button type="button" class="btn btn-primary ms-0" style="margin-left: 0px;" t-on-click="OnGeneratePayrolltListRewardClick">
+               Check Rewards
+            </button>
+            <button type="button" class="btn btn-primary ms-1" style="margin-left: 10px;" t-on-click="OnAPayrolltListRewardClick">
+               Post
+            </button>
+        </xpath>
+    </t>
+
+</odoo>

@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mirae_pay_temporary,access_mirae_pay_temporary,model_mirae_pay_temporary,,1,1,1,1
+access_mirae_payroll,access_mirae_payroll,model_mirae_payroll,,1,1,1,1
+access_mirae_payroll_run,access_mirae_payroll_run,model_mirae_payroll_run,,1,1,1,1
+access_mirae_pay_craft,access_mirae_pay_craft,model_mirae_pay_craft,,1,1,1,1
+access_mirae_craft_temporary,access_mirae_craft_temporary,model_mirae_craft_temporary,,1,1,1,1
+access_mirae_rewards_run,access_mirae_rewards_run,model_mirae_rewards_run,,1,1,1,1
+
+access_wz_pay_temporary,access_wz_pay_temporary,model_wz_pay_temporary,,1,1,1,1
+access_wz_posted_payroll,access_wz_posted_payroll,model_wz_posted_payroll,,1,1,1,1
+access_wz_report_payroll,access_wz_report_payroll,model_wz_report_payroll,,1,1,1,1
+access_wz_report_rewards,access_wz_report_rewards,model_wz_report_rewards,,1,1,1,1
+access_wz_rewards,access_wz_rewards,model_wz_rewards,,1,1,1,1
+access_wz_rewards_post,access_wz_rewards_post,model_wz_rewards_post,,1,1,1,1
+
+access_extra_payroll_wizard,access_extra_payroll_wizard,model_extra_payroll_wizard,mirae_payroll.group_user_user_payroll,1,1,1,1
+access_extra_payroll_employee,access_extra_payroll_employee,model_extra_payroll_employee,mirae_payroll.group_user_user_payroll,1,1,1,1

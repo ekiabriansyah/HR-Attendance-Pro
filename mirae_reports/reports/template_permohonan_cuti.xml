@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<data>
+		<template id="permohonan_cuti_report" name="Permohonan Cuti Document">
+			<t t-call="web.html_container">
+				<t t-foreach="docs" t-as="o">
+					<t t-call='web.basic_layout'>
+                        <!-- <div class="header">
+                            <div class="row">
+                                <div class="col-4">
+                                    <div class="row">
+                                        <img t-if="o.employee_company_id.logo" t-att-src="image_data_uri(o.employee_company_id.logo)" style="max-height: 45px; max-widht: 20px;" alt="Logo"/>
+                                        <h3 style="padding-left: 25px;">Permohonan Cuti</h3>
+                                    </div>
+                                </div>
+                                <div class='col-2 text-center'/>
+                                <div class='col-6 text-center'>
+                                    <table class="table table-bordered">
+                                        <tr>
+                                            <td>Doc No</td>
+                                            <td colspan="3">F/MAP/GA PSN-013</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dept</td>
+                                            <td>GA PSN</td>
+                                            <td>Revision No</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Effective date </td>
+                                            <td>17-Nov-21</td>
+                                            <td>Revised Date</td>
+                                            <td>0</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div> -->
+						<div class='page'>
+                            <div class="row">
+                                <div class="col-4">
+                                    <div class="row">
+                                        <img t-if="o.employee_company_id.logo" t-att-src="image_data_uri(o.employee_company_id.logo)" style="max-height: 45px; max-widht: 20px;" alt="Logo"/>
+                                        <h3 style="padding-left: 25px;">Permohonan Cuti</h3>
+                                    </div>
+                                </div>
+                                <div class='col-2 text-center'/>
+                                <div class='col-6 text-center'>
+                                    <table class="table table-bordered">
+                                        <tr>
+                                            <td>Doc No</td>
+                                            <td colspan="3">F/MAP/GA PSN-013</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dept</td>
+                                            <td>GA PSN</td>
+                                            <td>Revision No</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Effective date </td>
+                                            <td>17-Nov-21</td>
+                                            <td>Revised Date</td>
+                                            <td>0</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row" style="padding-top: 25px;">
+                                <div class="col-6" style="padding-top: 25px;">
+                                    <div class="row">
+                                        <div class="col-3"><span>Nama</span></div>
+                                        <div class="col">: <span t-esc="o.employee_id.name"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-3"><span>Divisi</span></div>
+                                        <div class="col">: <span t-esc="o.employee_id.job_title"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6" style="padding-top: 25px;">
+                                    <div class="row">
+                                        <div class="col-3"><span>NIK</span></div>
+                                        <div class="col">: <span t-esc="o.employee_id.identification_id"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-3"><span>Department</span></div>
+                                        <div class="col">: <span t-esc="o.employee_id.department_id.name"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr/>
+                            <div class="row" style="border: 1px solid black;">
+                                <div class="col-12">
+                                    <div class="row" style="padding-top: 25px;">
+                                        <div class="col-2"><span>Jenis Cuti</span></div>
+                                        <div class="col-10">: <span t-esc="o.holiday_status_id.name"/>
+                                            <div class="border-bottom border-dark"/>
+                                            <!-- <input type="checkbox" id="oe_import_tracking"/> -->
+                                        </div>
+                                    </div>
+                                    <br/>
+                                    <div class="row">
+                                        <div class="col-2"><span>Tanggal </span></div>
+                                        <div class="col-3">: <span t-esc="o.request_date_from"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                        <div class="col-1 text-center"> 
+                                            <span>s/d</span>
+                                            <!-- <div class="border-bottom border-dark"/> -->
+                                        </div>
+                                        <div class="col-3">
+                                            <span t-esc="o.request_date_to"/> 
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                        <div class="col-1 text-center"> 
+                                            <span>Selama</span>
+                                            <!-- <div class="border-bottom border-dark"/> -->
+                                        </div>
+                                        <div class="col-2">
+                                            <span t-esc="o.duration_display"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                    <br/>
+                                    <div class="row">
+                                        <div class="col-2"><span>Untuk Keperluan</span></div>
+                                        <div class="col-10">: <span t-esc="o.name"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                    <br/>
+                                    <div class="row">
+                                        <div class="col-2"><span>Telp.(Phone)</span></div>
+                                        <div class="col-10">: <span t-esc="o.employee_id.work_phone"/>
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                    <br/>
+                                    <div class="row">
+                                        <div class="col-2"><span>Pengganti</span></div>
+                                        <div class="col-10">: 
+                                            <div class="border-bottom border-dark"/>
+                                        </div>
+                                    </div>
+                                    <br/>
+                                </div>
+                            </div>
+                            <div class='row' style="page-break-inside: avoid; padding-top: 25px;">
+								<div class='col-4'>
+									<div class='row text-center' style='margin-bottom:90px;'>
+										<div class='col-12 text-center'>
+											Request by, 
+										</div>
+									</div>
+									<div class='row text-center'>
+                                        <!-- <div><span t-esc="o.employee_id.name"/></div> -->
+										<div class='col-4 text-center'>
+											
+										</div>
+										<div class='col-4 border-bottom border-dark'/>
+										<div class='col-4 '></div>
+                                        <div><span t-esc="o.employee_id.name"/></div>
+									</div>
+								</div>
+                                <div class='col-4'>
+									<div class='row text-center' style='margin-bottom:90px;'>
+										<div class='col-12 text-center'>
+											Approved by, 
+										</div>
+									</div>
+									<div class='row text-center'>
+                                        <!-- <div><span t-esc="o.second_approver_id.name"/></div> -->
+										<div class='col-4 text-center'>
+											
+										</div>
+										<div class='col-4 border-bottom border-dark'/>
+										<div class='col-4 '></div>
+                                        <div><p>Manager</p></div>
+                                        <!-- <div><span t-esc="o.employee_id.parent_id.name"/></div> -->
+									</div>
+								</div>
+                                <div class='col-4'>
+									<div class='row text-center' style='margin-bottom:90px;'>
+										<div class='col-12 text-center'>
+											Acknowledged by, 
+										</div>
+									</div>
+									<div class='row text-center'>
+                                        <!-- <div><span t-esc="o.first_approver_id.name"/></div> -->
+										<div class='col-4 text-center'>
+											
+										</div>
+										<div class='col-4 border-bottom border-dark'/>
+										<div class='col-4 '></div>
+										<div><p>HR</p></div>
+									</div>
+								</div>
+                            </div>
+                        </div>
+                    </t>
+				</t>
+			</t>
+		</template>
+
+        <record id="action_print_permohonan_cuti_2" model="ir.actions.report">
+            <field name="name">Permohonan Cuti</field>
+            <field name="model">hr.leave</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mirae_reports.permohonan_cuti_report</field>
+            <field name="report_file">mirae_reports.permohonan_cuti_report</field>
+            <field name="print_report_name">'Permohonan Cuti - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="hr_holidays.model_hr_leave"/>
+            <field name='paperformat_id' ref="mirae_base.paperformat_portrait"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

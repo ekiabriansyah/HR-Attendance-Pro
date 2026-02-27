@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="attendance_employee_report">
+    <t t-call="web.html_container">
+        <t t-call="web.internal_layout">
+            <div class="page">
+                <h3 class="text-center mb32">Attendance Report</h3>
+                <t t-set="info" t-value="get_header_info"/>
+                <h3 class="text-center mb32">
+                    <u><t t-esc="info['start_date']"/></u> to <u><t t-esc="info['end_date']"/></u>
+                </h3>
+                <table class="table table-bordered mb32" style="table-layout:auto">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <t t-foreach="get_months" t-as="month">
+                                &lt;th class="text-center" colspan=<t t-esc="month['days']"/>&gt;
+                                <t t-esc="month['month_name']"/>&lt;/th&gt;
+                            </t>
+                            <th/>
+                            <th colspan="3" class="text-center"></th>
+                        </tr>
+                        <tr>
+                            <td rowspan="3" class="text-center">
+                                <strong>Employees</strong>
+                            </td>
+                                <t t-foreach="get_day" t-as="day">
+                                    &lt;td class="text-center oe_leftfit oe_rightfit" style="background-color:<t t-esc="day['color']"/>!important; font-size: 8px; min-width: 18px"&gt; <t t-esc="day['day_str']"/>&lt;/td&gt;
+                                </t>
+                                <td colspan="3" class="text-center">Information</td>
+                            <td/>
+                        </tr>
+                        <tr>
+                            <t t-foreach="get_day" t-as="day">
+                                &lt;td class="text-center oe_leftfit oe_rightfit" style="background-color:<t t-esc="day['color']"/>!important; font-size: 10px" &gt; <t t-esc="day['day']"/>&lt;/td&gt;
+                            </t>
+                            <td style="min-width: 18px" class="text-center">S</td>
+                            <td style="min-width: 18px" class="text-center">I</td>
+                            <td style="min-width: 18px" class="text-center">A</td>
+                            <!-- <td style="min-width: 18px" class="text-center">D</td> -->
+                            <td style="min-width: 18px" class="text-center">Total</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="get_data_from_report" t-as="att">
+                            <tr t-foreach="att['data']" t-as="emp">
+                                <td><t t-esc="emp['emp']"/></td>
+                                <t t-foreach="emp['display']" t-as="details">
+                                    &lt;td style=background-color:<t t-esc="details['color']"/> !important /&gt;
+                                </t>
+                                <td class="text-center"><strong><t t-esc="emp['sakit']"/></strong></td>
+                                <td class="text-center"><strong><t t-esc="emp['izin']"/></strong></td>
+                                <td class="text-center"><strong><t t-esc="emp['alpa']"/></strong></td>
+                                <td class="text-center"><strong><t t-esc="emp['total']"/></strong></td>
+                                <!-- <td class="text-center"><strong><t t-esc="emp['sum']"/></strong></td> -->
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <div class="col-3">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="col-1">Color</th>
+                                <th class="text-center">Information</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="background-color:#3ADF00;"/>
+                                <td>Present(Hadir)</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color:#ababab;"/>
+                                <td>Holiday(Libur)</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color:#FF0000;"/>
+                                <td>Alpa</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color:#81DAF5;"/>
+                                <td>Overtime(Lembur)</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color:#0000FF;"/>
+                                <td>Dinas</td>
+                            </tr>
+                            <!-- <tr t-foreach="get_informasi_status" t-as="status">
+                                &lt;td style=background-color:<t t-esc="status['color']"/>!important &gt;&lt;/td&gt;
+                                <td><t t-esc="status['name']"/></td>
+                            </tr> -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </t>
+</template>
+
+</odoo>

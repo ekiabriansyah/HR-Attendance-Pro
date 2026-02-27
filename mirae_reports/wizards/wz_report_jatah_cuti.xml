@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wiz_reporting_jatah_cuti_detail_form" model="ir.ui.view">
+        <field name="name">wz.reporting.jatah.cuti.form</field>
+        <field name="model">wz.reporting.jatah.cuti</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="type_print" widget="radio" options="{'horizontal': true}" required="1"/>
+                            <!-- <field name="year" widget="char"/> -->
+                            <field name="from_date"/>
+                            <field name="to_date"/>
+                            <field name="hide" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="all_employee" attrs="{'invisible':[('hide','=', True)]}"/>
+                            <field name="status_jatah" widget="radio" options="{'horizontal': true}" attrs="{'invisible':[('all_employee','=', False)]}"/>
+                        </group>
+                        <label for="employee_ids" string="Employee"/>
+                        <field name="employee_ids" widget='many2many_tags' options="{'no_create': True, 'no_create_edit':True}" attrs="{'readonly':[('status_jatah','in', ['k','l'])]}"/>
+                    </group>
+                    <footer>
+                        <button string="Generate PDF" name="generate_pdf" type="object" class="oe_highlight" attrs="{'invisible':[('type_print','=', 'xlsx')]}"/>
+                        <button string="Generate Excel" name="generate_detail_xls" type="object" class="oe_highlight" attrs="{'invisible':[('type_print','=', 'pdf')]}"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wiz_reporting_jatah_cuti" model="ir.actions.act_window">
+        <field name="name"> Reporting Jatah Cuti</field>
+        <field name="res_model">wz.reporting.jatah.cuti</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem 
+        id="wiz_reporting_jatah_cuti_report_menu"
+        name="Reporting Jatah Cuti"
+        action="action_wiz_reporting_jatah_cuti"
+        parent="hr_holidays.menu_hr_holidays_root"
+        sequence="80"/>
+</odoo>
